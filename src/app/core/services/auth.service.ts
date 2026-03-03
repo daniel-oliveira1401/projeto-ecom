@@ -29,11 +29,18 @@ export class AuthService {
   // Verifica se existe um token ativo para considerar o usuário como autenticado.
   isAuthenticated = computed(() => !!this._user()?.token);
 
+  readonly usuariosCadastrados = signal<Usuario[]>([]);
+
+  cadastrarUsuario(usuario: Usuario) {
+    const usuariosAtuais = this.usuariosCadastrados();
+    this.usuariosCadastrados.set([...usuariosAtuais, usuario]);
+  }
+
   /*
    * Método de Login: Busca no arquivo JSON e valida as credenciais digitadas.
    */
   login(email: string, password: string): Observable<boolean> {
-    return this.http.get<Usuario[]>('/usuarios.json').pipe( 
+    return this.obterUsuarios().pipe( 
       map(users => {
         // Tenta encontrar um usuário que coincida com e-mail e senha.
         const userEncontrado = users.find(u => u.email === email && u.password === password);
@@ -58,6 +65,14 @@ export class AuthService {
           return true; 
         }
         return false;
+      })
+    );
+  }
+
+  obterUsuarios(){
+    return this.http.get<Usuario[]>('/usuarios.json').pipe(
+      map((usuariosJson)=> {
+        return [...usuariosJson, ...this.usuariosCadastrados()]
       })
     );
   }

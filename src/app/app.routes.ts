@@ -8,12 +8,28 @@ import { adminGuard } from './core/guards/admin.guard';
 import { produtoResolver } from './core/resolvers/produto.resolver';
 
 // Importa o componente de Login (carregado diretamente para ser a porta de entrada).
-import { LoginComponent } from './components/login.component/login.component';
+import { LoginComponent } from './components/login/components/login/login.component';
 
 export const routes: Routes = [
 
   // Rota de Login: Acesso direto para autenticação do usuário.
-  { path: 'login', component: LoginComponent },
+  { 
+    path: 'login',
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./components/login/components/login/login.component').then(m => m.LoginComponent)  
+      },
+      {
+        path: 'esqueci-senha',
+        loadComponent: () => import('./components/login/components/esqueci-senha/esqueci-senha').then(m => m.EsqueciSenha)
+      },
+      {
+        path: 'criar-conta',
+        loadComponent: () => import('./components/login/components/criar-conta/criar-conta').then(m => m.CriarConta)
+      }
+    ]
+  },
 
   /** * Rota Pública: Catálogo (O que o USUARIO vê)
    * Usamos 'children' para agrupar todas as rotas que começam com /produtos.

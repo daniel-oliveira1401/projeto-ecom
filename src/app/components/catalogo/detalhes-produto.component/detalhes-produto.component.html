@@ -1,12 +1,20 @@
 <div class="bg-white min-h-screen">
   @if (produto()) {
     <div class="container mx-auto px-4 py-12">
-      
-      <nav class="flex items-center gap-2 text-sm text-gray-400 mb-8">
-        <a routerLink="/produtos" class="hover:text-blue-600 transition-colors">Produtos</a>
-        <span>/</span>
-        <span class="text-gray-900 font-medium truncate">{{ produto()?.nome }}</span>
-      </nav>
+      @if(usuarioAdmin()){
+        <nav class="flex items-center gap-2 text-sm text-gray-400 mb-8">
+          <a routerLink="/produtos" class="hover:text-blue-600 transition-colors">Solicitações</a>
+          <span>/</span>
+          <span class="text-gray-900 font-medium truncate">{{ produto()?.nome }}</span>
+        </nav>
+      }@else {
+        
+        <nav class="flex items-center gap-2 text-sm text-gray-400 mb-8">
+          <a routerLink="/produtos" class="hover:text-blue-600 transition-colors">Produtos</a>
+          <span>/</span>
+          <span class="text-gray-900 font-medium truncate">{{ produto()?.nome }}</span>
+        </nav>
+      }
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         
@@ -41,24 +49,44 @@
           </div>
 
           <div class="border-t border-gray-100 pt-8 mb-10">
-            <h3 class="text-sm font-black text-gray-400 uppercase tracking-widest mb-4">Lorem ipsum dolor</h3>
+            <h3 class="text-sm font-black text-gray-400 uppercase tracking-widest mb-4">Descrição do Produto de Crédito Consignado</h3>
             <p class="text-xl text-gray-600 leading-relaxed italic font-light">
               "{{ produto()?.descricao || 'Lorem ipsum dolor sit amet. ' }}"
             </p>
           </div>
 
           <div class="space-y-4">
-            <button 
-              (click)="adicionarAoCarrinho()"
-              class="w-full bg-blue-600 text-white py-5 px-8 rounded-2xl font-black text-xl hover:bg-blue-700 transition-all active:scale-[0.98] shadow-2xl shadow-blue-200 flex items-center justify-center gap-4 group"
-            >
-              Item
-            </button>
+            @if(usuarioAdmin()){
+              <button 
+                (click)="adicionarAoCarrinho()"
+                class="cursor-pointer w-full bg-blue-600 text-white py-5 px-8 rounded-2xl font-black text-xl hover:bg-blue-700 transition-all active:scale-[0.98] shadow-2xl shadow-blue-200 flex items-center justify-center gap-4 group"
+              >
+                Aprovar Solicitação
+              </button>
+              <button 
+                (click)="adicionarAoCarrinho()"
+                class="cursor-pointer w-full bg-red-600 text-white py-5 px-8 rounded-2xl font-black text-xl hover:bg-red-700 transition-all active:scale-[0.98] shadow-2xl shadow-red-200 flex items-center justify-center gap-4 group"
+              >
+                Rejeitar Solicitação
+              </button>
+              <p class="text-center text-gray-400 text-xs flex items-center justify-center gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                Ao aprovar a solicitação ela será colocada na lista de aprovações pendentes para confirmação no painel admin.
+              </p>
+            }@else {
+              
+              <button 
+                (click)="adicionarAoCarrinho()"
+                class="cursor-pointer w-full bg-blue-600 text-white py-5 px-8 rounded-2xl font-black text-xl hover:bg-blue-700 transition-all active:scale-[0.98] shadow-2xl shadow-blue-200 flex items-center justify-center gap-4 group"
+              >
+                Solicitar Crédito Consignado
+              </button>
+              <p class="text-center text-gray-400 text-xs flex items-center justify-center gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                Ao clicar em solicitar crédito consignado, sua solicitação será enviada para aprovação.
+              </p>
+            }
             
-            <p class="text-center text-gray-400 text-xs flex items-center justify-center gap-2">
-              <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-            </p>
           </div>
 
           <div class="grid grid-cols-2 gap-4 mt-12 border-t border-gray-100 pt-8">

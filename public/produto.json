@@ -1,26 +1,34 @@
 [
   {
     "id": 1,
-    "nome": "Exemplo 1",
-    "preco": 849.90,
-    "descricao": "Lorem ipsum dolor sit amet.",
+    "nome": "Consignado Dev Java",
+    "preco": 100000,
+    "descricao": "Crédito consignado para profissionais de desenvolvimento Java. Aproveite taxas competitivas e condições flexíveis para impulsionar seus projetos e alcançar seus objetivos financeiros.",
     "imagem": "/img/banco.jpg",
     "categoria": "premium"
   },
   {
     "id": 2,
-    "nome": "Exemplo 2",
-    "preco": 489.90,
-    "descricao": "Lorem ipsum dolor sit amet.",
+    "nome": "Consignado Dev C#",
+    "preco": 200000,
+    "descricao": "Crédito consignado para profissionais de desenvolvimento C#. Aproveite taxas competitivas e condições flexíveis para impulsionar seus projetos e alcançar seus objetivos financeiros.",
     "imagem": "/img/banco.jpg",
     "categoria": "standard"
   },
   {
     "id": 3,
-    "nome": "Exemplo 3",
-    "preco": 299.00,
-    "descricao": "Lorem ipsum dolor sit amet.",
+    "nome": "Consignado Dev Angular v16-",
+    "preco": 50,
+    "descricao": "Crédito consignado para profissionais de desenvolvimento Angular até versão 16. Aproveite taxas competitivas e condições flexíveis para impulsionar seus projetos e alcançar seus objetivos financeiros.",
      "imagem": "/img/banco.jpg",
+    "categoria": "classic"
+  },
+  {
+    "id": 4,
+    "nome": "Consignado Dev Angular v16+",
+    "preco": 150,
+    "descricao": "Crédito consignado para profissionais de desenvolvimento Angular a partir da versão 16. Aproveite taxas competitivas e condições flexíveis para impulsionar seus projetos e alcançar seus objetivos financeiros.",
+    "imagem": "/img/banco.jpg",
     "categoria": "classic"
   }
 ]

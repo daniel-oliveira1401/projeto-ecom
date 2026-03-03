@@ -1,0 +1,29 @@
+<div class="flex items-center justify-center min-h-[70vh]">
+    <div class="bg-white shadow-xl p-8 border rounded-2xl border border-gray-100" >
+        
+        <h2 class="text-3xl font-black text-gray-800 mb-2">Recuperar Senha</h2>
+        <p class="text-gray-500 mb-4">Um email de recuperação de senha será enviado para prosseguir.</p>
+        <form [formGroup]="recuperarSenhaForm" (ngSubmit)="recuperarSenha()" class="flex flex-col gap-5">
+      
+            <div class="flex flex-col gap-1">
+                <label class="text-sm font-bold text-gray-700 ml-1">E-mail</label>
+                <input 
+                formControlName="email" 
+                type="email" 
+                placeholder="exemplo@email.com"
+                class="w-full p-3 bg-gray-50 border-2 border-gray-200 rounded-xl outline-none focus:border-blue-500 focus:bg-white transition-all"
+                >
+            </div>
+
+            <button 
+                type="submit" 
+                [disabled]="recuperarSenhaForm.invalid" 
+                class="mt-4 w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 active:scale-[0.98] transition-all disabled:bg-gray-300 disabled:shadow-none disabled:cursor-not-allowed"
+            >
+                Recuperar Senha
+            </button>
+
+            
+        </form>
+    </div>
+</div>

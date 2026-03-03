@@ -1,8 +1,8 @@
 <div class="p-8 bg-gray-50 min-h-screen">
   <div class="flex items-center justify-between border-b border-gray-200 pb-6 mb-8">
     <div>
-      <h1 class="text-3xl font-black text-gray-900 tracking-tight">Painel</h1>
-      <p class="text-gray-500">Lorem ipsum dolor, sit amet consectetur adipisicing elit. </p>
+      <h1 class="text-3xl font-black text-gray-900 tracking-tight">Confirmar Aprovações</h1>
+      <p class="text-gray-500">Lista de solicitações que serão aprovadas ao confirmar abaixo</p>
     </div>
     <div class="flex gap-4">
       <a routerLink="/admin/novo-produto"
@@ -14,11 +14,11 @@
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-      <span class="text-gray-400 text-sm font-bold uppercase">Itens no Carrinho</span>
+      <span class="text-gray-400 text-sm font-bold uppercase">Total de Solicitações</span>
       <p class="text-3xl font-black text-blue-600">{{ servicoCarrinho.totalItens() }}</p>
     </div>
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-      <span class="text-gray-400 text-sm font-bold uppercase">Total Estimado</span>
+      <span class="text-gray-400 text-sm font-bold uppercase">Total de Crédito Estimado</span>
       <p class="text-3xl font-black text-green-600">{{ servicoCarrinho.precoTotal() | currency:'BRL' }}</p>
     </div>
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
@@ -32,7 +32,7 @@
 
   <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
     <div class="bg-blue-600 p-4 flex items-center gap-3">
-      <h2 class="text-white font-bold">Lorem ipsum dolor sit amet consectetur</h2>
+      <h2 class="text-white font-bold">Solicitações de crédito consignado aprovadas. Clique em Confirmar Aprovações para finalizar</h2>
     </div>
 
     <div class="p-6">
@@ -53,11 +53,10 @@
           </div>
         }
       </ul>
-      
       @if (servicoCarrinho.itens().length > 0) {
         <button (click)="servicoCarrinho.limparCarrinho()" 
                 class="mt-6 w-full py-3 border-2 border-dashed border-red-200 text-red-400 font-bold rounded-2xl hover:bg-red-50 hover:border-red-300 transition-all">
-         Finalizar
+         Confirmar Aprovações
         </button>
       }
     </div>

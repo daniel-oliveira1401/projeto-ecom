@@ -12,6 +12,7 @@ import { CarrinhoService } from '../../../core/services/carrinho.service';
 
 // Importa a interface que define quais campos um produto deve ter (id, nome, preco, etc.).
 import { Produto } from '../../../models/produto'; 
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-detail',
@@ -23,12 +24,15 @@ export class DetalheComponent implements OnInit {
   // Injeta a rota ativa para acessar os dados resolvidos e o serviço de carrinho para ações de compra.
   private route = inject(ActivatedRoute);
   private servicoCarrinho = inject(CarrinhoService);
+  private readonly authService = inject(AuthService);
 
   /*
    * Signal: Cria um estado reativo que armazena o produto.
    * Ele começa como 'null' e será preenchido assim que o componente iniciar.
    */
   produto = signal<Produto | null>(null);
+
+  readonly usuarioAdmin = this.authService.isAdmin;
 
   /*
    * ngOnInit: Método executado assim que o componente nasce na tela.

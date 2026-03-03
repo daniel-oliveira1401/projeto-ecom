@@ -1,11 +1,20 @@
 <div class="bg-gray-50 py-10 min-h-screen">
   <div class="container mx-auto px-4">
     
-    <div class="mb-12 text-center">
-      <h2 class="text-4xl font-black text-gray-900 mb-2">Catálogo</h2>
-      <p class="text-gray-500 font-medium">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-      <div class="w-20 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full"></div>
-    </div>
+    @if (usuarioAdmin()) {
+      <div class="mb-12 text-center">
+        <h2 class="text-4xl font-black text-gray-900 mb-2">Solicitações de Crédito</h2>
+        <p class="text-gray-500 font-medium">Solicitações pendentes de Crédito Consignado.</p>
+        <div class="w-20 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+    }@else {
+      <div class="mb-12 text-center">
+        <h2 class="text-4xl font-black text-gray-900 mb-2">Catálogo</h2>
+        <p class="text-gray-500 font-medium">Confira nossos produtos de crédito consignado.</p>
+        <div class="w-20 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+    }
+
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
       @for (item of (produtos$ | async); track item.id) {
@@ -27,7 +36,7 @@
           </div>
 
           <div class="p-6 flex flex-col grow">
-            <h3 class="text-xl font-bold text-gray-800 mb-2 line-clamp-1 group-hover:text-blue-600 transition-colors">
+            <h3 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors">
               {{ item.nome }}
             </h3>
             
@@ -35,10 +44,17 @@
               {{ item.descricao || 'Texto para descrição' }}
             </p>
 
-            <a [routerLink]="['/produtos', item.id]" 
-               class="w-full bg-gray-900 text-white text-center py-4 rounded-2xl font-bold hover:bg-blue-600 transition-all active:scale-95 flex items-center justify-center gap-2 group/btn">
-              <span>Lorem</span>
-            </a>
+            @if(usuarioAdmin()){
+              <a [routerLink]="['/produtos', item.id]" 
+                 class="w-full bg-gray-900 text-white text-center py-4 rounded-2xl font-bold hover:bg-blue-600 transition-all active:scale-95 flex items-center justify-center gap-2 group/btn">
+                <span>Visualizar Solicitação</span>
+              </a>
+            }@else {
+              <a [routerLink]="['/produtos', item.id]" 
+                 class="w-full bg-gray-900 text-white text-center py-4 rounded-2xl font-bold hover:bg-blue-600 transition-all active:scale-95 flex items-center justify-center gap-2 group/btn">
+                <span>Conferir</span>
+              </a>
+            }
           </div>
         </div>
       } @empty {

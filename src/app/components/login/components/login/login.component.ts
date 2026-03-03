@@ -6,14 +6,15 @@ import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 
 // Serviço de rotas para enviar o usuário para diferentes partes do site após o login.
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 // O Coração da segurança: serviço que verifica se o usuário existe no sistema.
-import { AuthService } from '../../core/services/auth.service';
+import { AuthService } from '../../../../core/services/auth.service';
+
 
 @Component({
   // Habilita o uso de diretivas de formulário (como [formGroup]) no arquivo HTML.
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl:'./login.component.html',
 })
 export class LoginComponent {
